@@ -11,15 +11,16 @@
  * @return {boolean}
  */
 var hasCycle = function(head) {
-    let seenNodes = new Set();
-    let curr = head;
-
-    while (curr != null){
-        if(seenNodes.has(curr)){
-            return true;
+    if (head == null) return false; // corner case
+    let slow = head;
+    let fast = head.next;
+    
+    while (slow != fast){
+        if(fast == null || fast.next == null){
+            return false;
         }
-        seenNodes.add(curr);
-        curr = curr.next;
+        slow = slow.next;
+        fast = fast.next.next;
     }
-    return false;
+    return true;
 };
