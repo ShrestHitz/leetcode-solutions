@@ -11,21 +11,21 @@
  * @return {ListNode}
  */
 var removeNthFromEnd = function(head, n) {
+    //add centinel node at start
     let sentinel = new ListNode();
     sentinel.next = head;
-    let length = 0;
-    
-    while(head){
-        head= head.next;
-        length++;
+    //move my 1st pointer ahead by n
+    let first = sentinel;
+    for(let i=0; i < n; i++){
+        first = first.next;
     }
-
-    let prevPos = length - n;
-    let prev = sentinel;
-
-    for(let i = 0; i < prevPos; i++){
-        prev = prev.next;
+    //move both pointer until first pointer reaches the last node
+    let second = sentinel;
+    while(first.next){
+        second = second.next;
+        first = first.next;
     }
-    prev.next = prev.next.next;
+    //just delete second.next
+    second.next = second.next.next;
     return sentinel.next;
 };
